@@ -90,7 +90,27 @@ Use the **Spine label alignment** dropdown (**Left** / **Center**) to align the 
 
 ---
 
+## File structure
+
+```
+dual_label_print.plugin.php   plugin header + menu registration
+index.php                     controller: bootstrap, request routing, page
+includes/functions.php        helpers: settings, queue, data access, barcode, label data
+includes/actions.php          actions: save settings, add to queue, clear, print
+includes/datagrid.php         item search + datagrid
+templates/                    main view, settings form, print sheet, print styles, check-all JS
+```
+
+---
+
 ## Changelog
+
+- **1.1.1** — Code clean-up and security hardening, no change in how labels look:
+  split the single file into includes/ and templates/; one generic settings helper; prepared SQL statements;
+  CSRF token on every action (save, add, clear, print); page URLs built from SCRIPT_NAME instead of PHP_SELF
+  (reflected-XSS fix); print sheets get an unguessable file name and old sheets are deleted; queue input is capped;
+  font settings are sanitised; edition of all queued items fetched with one query;
+  title cut is now multibyte-safe (Bangla/UTF-8).
 
 - **1.1.0** — Fixed barcode not showing on the first print (barcode is now generated server-side and embedded in the print page). Fixed Check All / Uncheck All buttons on the item list. Spine label alignment option (Left/Center). Spine label: edition printed below the call number (call number shrinks from 12pt to 10pt when an edition is shown); show/hide setting added.
 - **1.0.0** — Initial release.
