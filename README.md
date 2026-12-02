@@ -10,7 +10,7 @@
 
 Prints **two 38×25 mm stickers per item** in a single print job:
 
-1. **Spine label** — Library name header + call number (each segment on its own line)
+1. **Spine label** — Library name header + call number (each segment on its own line) + edition below the call number (optional)
 2. **Barcode label** — Library name header + truncated title + barcode image
 
 ---
@@ -56,6 +56,7 @@ slims9_bulian/
 │  005               │  call number
 │  SUP               │  (each space-delimited
 │  2025              │   token on its own line)
+│  2nd ed.           │  edition (optional)
 └────────────────────┘  ← page break  (sticker 1 end)
 
 ┌────────────────────┐  ← page break
@@ -76,3 +77,20 @@ slims9_bulian/
 - Print settings (fonts, border size, header text, barcode scale, title cut-off) are shared with the core **Labels Printing** and **Item Barcodes** modules. Change them via **Bibliography → Change print label settings** or **Change print barcode settings**.
 - The `files/` (UPLOAD) directory must be writable so the HTML print file can be saved.
 - Maximum 50 items per print job (same as core modules).
+
+---
+
+## Settings
+
+On the plugin page, tick/untick **Show edition on spine label (below call number)** and click **Save Settings**.
+The value is stored in the SLiMS `setting` table (`dual_label_show_edition`). Default: **shown**.
+Items with an empty edition field print no extra line.
+
+Use the **Spine label alignment** dropdown (**Left** / **Center**) to align the call number and edition on the spine label. Stored as `dual_label_spine_align`. Default: **Left**.
+
+---
+
+## Changelog
+
+- **1.1.0** — Fixed barcode not showing on the first print (barcode is now generated server-side and embedded in the print page). Fixed Check All / Uncheck All buttons on the item list. Spine label alignment option (Left/Center). Spine label: edition printed below the call number (call number shrinks from 12pt to 10pt when an edition is shown); show/hide setting added.
+- **1.0.0** — Initial release.
